@@ -1,0 +1,600 @@
+
+:root {
+  --bg: #0b0b0d;
+  --panel: #151518;
+  --panel2: #1d1b1e;
+  --border: #343035;
+  --gold: #c5a46a;
+  --red: #a83c43;
+  --text: #e9e3dc;
+  --muted: #918a85;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  min-height: 100vh;
+}
+
+.topbar {
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: #101012;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-icon {
+  color: var(--gold);
+  font-size: 30px;
+}
+
+.brand h2 {
+  font-family: "Cinzel", serif;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+.brand small {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.case-status {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #b24a4a;
+  border-radius: 50%;
+  margin-right: 8px;
+  box-shadow: 0 0 8px #b24a4a;
+}
+
+.container {
+  max-width: 1120px;
+  margin: auto;
+  padding: 35px 25px 60px;
+}
+
+.hero {
+  min-height: 330px;
+  padding: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(10,10,12,.97), rgba(10,10,12,.65)),
+    url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1500") center/cover;
+  border: 1px solid var(--border);
+}
+
+.hero h1 {
+  font-family: "Cinzel", serif;
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 1.1;
+  letter-spacing: 3px;
+  margin: 15px 0;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.hero p {
+  color: #c0b8af;
+  font-size: 14px;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 28px;
+  color: #a9a09a;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.hero-stamp {
+  border: 2px solid #a83c43;
+  color: #a83c43;
+  padding: 13px 20px;
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-size: 13px;
+  line-height: 1.6;
+  transform: rotate(8deg);
+  opacity: .8;
+}
+
+.hero-stamp strong {
+  font-size: 25px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 25px;
+}
+
+.briefing {
+  margin-top: 22px;
+  line-height: 1.8;
+  color: #bcb5ae;
+  font-size: 13px;
+}
+
+.briefing p {
+  margin-top: 12px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  font-family: "Cinzel", serif;
+  font-size: 19px;
+  letter-spacing: 1px;
+  margin-top: 5px;
+}
+
+.section-icon {
+  color: var(--gold);
+  margin-right: 8px;
+}
+
+.objective {
+  margin-top: 20px;
+  padding: 13px 16px;
+  background: #241b1b;
+  border-left: 3px solid var(--red);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.objective strong {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.objective span {
+  font-size: 12px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 30px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  padding: 14px 17px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  border-bottom: 2px solid transparent;
+  transition: .2s;
+}
+
+.tab:hover, .tab.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+.game-section {
+  display: none;
+  animation: appear .3s ease;
+}
+
+.game-section.active {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tag {
+  color: var(--gold);
+  border: 1px solid #625039;
+  padding: 6px 10px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.scene-image {
+  height: 390px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(0deg, rgba(0,0,0,.75), transparent 65%),
+    url("https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1400") center/cover;
+  filter: saturate(.65);
+}
+
+.scene-overlay {
+  position: absolute;
+  bottom: 22px;
+  left: 25px;
+  z-index: 1;
+}
+
+.scene-overlay span {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.scene-overlay h3 {
+  font-family: "Cinzel", serif;
+  font-size: 22px;
+  margin: 7px 0;
+}
+
+.scene-overlay p {
+  color: #c2bbb5;
+  font-size: 12px;
+}
+
+.hotspot {
+  position: absolute;
+  z-index: 2;
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: rgba(168,60,67,.9);
+  color: white;
+  border: 2px solid #f0c6a2;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 0 18px #a83c43;
+  transition: .2s;
+}
+
+.hotspot:hover {
+  transform: scale(1.2);
+}
+
+.spot-clock { top: 23%; left: 26%; }
+.spot-desk { top: 48%; left: 53%; }
+.spot-window { top: 25%; right: 20%; }
+.spot-fire { bottom: 25%; right: 31%; }
+
+.scene-instructions {
+  padding: 15px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.scene-instructions span {
+  color: var(--gold);
+}
+
+.clue-grid, .evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
+
+.clue-card, .evidence-card {
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+.clue-card h3, .evidence-card h3 {
+  font-family: "Cinzel", serif;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.clue-card p, .evidence-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.clue-card button {
+  margin-top: 14px;
+}
+
+.suspect-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+}
+
+.suspect-card {
+  padding: 18px 12px;
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+.suspect-avatar {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: #30272a;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-family: "Cinzel", serif;
+  font-size: 25px;
+  border: 1px solid #55423c;
+}
+
+.suspect-card h3 {
+  font-family: "Cinzel", serif;
+  font-size: 13px;
+}
+
+.suspect-card p {
+  color: var(--muted);
+  font-size: 10px;
+  margin: 8px 0 14px;
+}
+
+button {
+  font-family: inherit;
+}
+
+.small-btn, .primary-btn {
+  background: #302322;
+  color: var(--gold);
+  border: 1px solid #70533b;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: 1px;
+  transition: .2s;
+}
+
+.small-btn:hover, .primary-btn:hover {
+  background: #50302c;
+}
+
+.interrogation {
+  margin-top: 25px;
+  min-height: 180px;
+}
+
+.interview-question {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  background: #211e20;
+  color: var(--text);
+  border: 1px solid var(--border);
+  text-align: left;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.interview-question:hover {
+  border-color: var(--gold);
+}
+
+.answer {
+  padding: 14px;
+  background: #251d1c;
+  border-left: 2px solid var(--gold);
+  margin-top: 12px;
+  color: #c9c0b7;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.evidence-card {
+  position: relative;
+}
+
+.evidence-number {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.collected {
+  color: #83aa82;
+  font-size: 10px;
+  margin-top: 12px;
+}
+
+.notebook {
+  min-height: 300px;
+}
+
+.notebook h3 {
+  font-family: "Cinzel", serif;
+  color: var(--gold);
+  font-size: 15px;
+}
+
+.muted, .empty {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.notebook-entry {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+  color: #d4ccc3;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.notebook-entry span {
+  color: var(--gold);
+  display: block;
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.accusation-panel {
+  max-width: 650px;
+  margin: auto;
+  text-align: center;
+  padding: 40px 25px;
+}
+
+.scales {
+  font-size: 50px;
+  color: var(--gold);
+}
+
+.accusation-panel h2 {
+  font-family: "Cinzel", serif;
+  margin: 15px 0;
+  font-size: 21px;
+}
+
+.accusation-panel > p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.accusation-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.accuse-choice {
+  padding: 16px;
+  background: #211e20;
+  color: var(--text);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.accuse-choice.selected {
+  border-color: var(--gold);
+  background: #35281f;
+  color: var(--gold);
+}
+
+.primary-btn {
+  padding: 14px 24px;
+  background: #78363a;
+  border-color: #a65a55;
+  color: white;
+}
+
+.result {
+  margin-top: 25px;
+  padding: 20px;
+  line-height: 1.8;
+  font-size: 13px;
+  background: #20251f;
+  border: 1px solid #526c4d;
+}
+
+.result.wrong {
+  background: #2a1d1d;
+  border-color: #804144;
+}
+
+.hidden {
+  display: none;
+}
+
+footer {
+  padding: 25px 7%;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 700px) {
+  .container { padding: 20px 14px 40px; }
+  .hero { padding: 28px 20px; min-height: 300px; }
+  .hero-stamp { display: none; }
+  .hero-meta { gap: 10px; }
+  .suspect-grid { grid-template-columns: repeat(2, 1fr); }
+  .clue-grid, .evidence-grid { grid-template-columns: 1fr; }
+  .scene-image { height: 290px; }
+  .tabs { gap: 0; }
+  .tab { padding: 12px 9px; font-size: 10px; }
+  .section-heading h2 { font-size: 16px; }
+  footer { gap: 12px; flex-wrap: wrap; }
+}
+
+.spot-key {
+  top: 65%;
+  left: 15%;
+}
+
+.spot-earring {
+  top: 72%;
+  left: 72%;
+}
+
+.spot-photo {
+  top: 15%;
+  left: 70%;
+}
+
+.spot-medicine {
+  top: 52%;
+  right: 10%;
+}
+
+.hotspot:disabled {
+  cursor: default;
+  opacity: .4;
+}

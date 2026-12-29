@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Midnight Murder | Detective Files</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">✦</span>
+      <div>
+        <h2>DETECTIVE FILES</h2>
+        <small>METROPOLITAN INVESTIGATION UNIT</small>
+      </div>
+    </div>
+    <div class="case-status">
+      <span class="status-dot"></span>
+      ACTIVE CASE #047
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">CLASSIFIED INVESTIGATION · 29 OCTOBER</span>
+        <h1>THE MIDNIGHT<br><span>MURDER</span></h1>
+        <p>A locked mansion. Four suspects. One deadly secret.</p>
+        <div class="hero-meta">
+          <span>◷ 11:45 PM</span>
+          <span>◆ BLACKWOOD MANSION</span>
+          <span>◈ UNSOLVED</span>
+        </div>
+      </div>
+      <div class="hero-stamp">CASE<br>NO.<br><strong>047</strong></div>
+    </section>
+
+    <section class="briefing panel">
+      <div class="section-heading">
+        <span class="section-icon">▤</span>
+        <h2>CASE BRIEFING</h2>
+      </div>
+      <p>
+        Business tycoon Adrian Blackwood was discovered dead in his
+        private study at Blackwood Mansion. The room was locked from
+        the inside. Four people were present in the mansion that night.
+      </p>
+      <p>
+        Police suspect foul play. Your task is to investigate the crime
+        scene, collect evidence, question the suspects and identify
+        the murderer.
+      </p>
+      <div class="objective">
+        <strong>YOUR OBJECTIVE</strong>
+        <span>Find the evidence. Uncover the lies. Solve the murder.</span>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="scene">⌖ Crime Scene</button>
+      <button class="tab" data-tab="suspects">♟ Suspects</button>
+      <button class="tab" data-tab="evidence">◈ Evidence</button>
+      <button class="tab" data-tab="notebook">▤ Notebook</button>
+      <button class="tab" data-tab="accuse">⚖ Final Accusation</button>
+    </nav>
+
+    <!-- CRIME SCENE -->
+    <section class="game-section active" id="scene">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">LOCATION 01</span>
+          <h2>THE PRIVATE STUDY</h2>
+        </div>
+        <span class="tag">INVESTIGATE</span>
+      </div>
+
+      <div class="scene-image">
+        <div class="scene-overlay">
+          <span>BLACKWOOD MANSION</span>
+          <h3>The room where it happened.</h3>
+          <p>Examine the highlighted objects to discover clues.</p>
+        </div>
+        
+            <button class="hotspot spot-clock" data-clue="watch">01</button>
+            <button class="hotspot spot-desk" data-clue="contract">02</button>
+            <button class="hotspot spot-window" data-clue="footprints">03</button>
+            <button class="hotspot spot-fire" data-clue="letter">04</button>
+
+            <button class="hotspot spot-key" data-clue="key">05</button>
+            <button class="hotspot spot-earring" data-clue="earring">06</button>
+            <button class="hotspot spot-photo" data-clue="photo">07</button>
+            <button class="hotspot spot-medicine" data-clue="medicine">08</button>
+
+      </div>
+
+      <div class="scene-instructions">
+        <span>✦</span> Select the numbered investigation points to inspect objects.
+      </div>
+
+      <div class="clue-grid" id="sceneClues"></div>
+    </section>
+
+    <!-- SUSPECTS -->
+    <section class="game-section" id="suspects">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">PERSONS OF INTEREST</span>
+          <h2>THE SUSPECTS</h2>
+        </div>
+        <span class="tag">4 INDIVIDUALS</span>
+      </div>
+
+      <div class="suspect-grid" id="suspectGrid"></div>
+
+      <div class="interrogation panel" id="interrogation">
+        <div class="section-heading">
+          <h2>INTERROGATION ROOM</h2>
+          <span class="tag">INTERVIEW</span>
+        </div>
+        <div id="interviewContent">
+          <p>Select a suspect above to begin questioning.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVIDENCE -->
+    <section class="game-section" id="evidence">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">FORENSIC DEPARTMENT</span>
+          <h2>EVIDENCE ARCHIVE</h2>
+        </div>
+        <span class="tag" id="evidenceCount">0 / 4 COLLECTED</span>
+      </div>
+      <div class="evidence-grid" id="evidenceGrid"></div>
+    </section>
+
+    <!-- NOTEBOOK -->
+    <section class="game-section" id="notebook">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">PERSONAL INVESTIGATION RECORD</span>
+          <h2>DETECTIVE'S NOTEBOOK</h2>
+        </div>
+        <span class="tag">PRIVATE</span>
+      </div>
+      <div class="panel notebook">
+        <h3>CASE #047 — FIELD NOTES</h3>
+        <p class="muted">Your discoveries and investigation progress are recorded here.</p>
+        <div id="notebookEntries">
+          <p class="empty">No discoveries yet. Start investigating the crime scene.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCUSATION -->
+    <section class="game-section" id="accuse">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">FINAL STAGE</span>
+          <h2>MAKE YOUR ACCUSATION</h2>
+        </div>
+        <span class="tag">CONFIDENTIAL</span>
+      </div>
+
+      <div class="panel accusation-panel">
+        <div class="scales">⚖</div>
+        <h2>WHO KILLED ADRIAN BLACKWOOD?</h2>
+        <p>Review your findings and select the person you believe is responsible.</p>
+        <div class="accusation-options" id="accusationOptions"></div>
+        <button class="primary-btn" id="accuseButton">SUBMIT FINAL ACCUSATION →</button>
+        <p class="muted" id="accuseHint">Collect at least 3 pieces of evidence before making your accusation.</p>
+        <div id="result" class="result hidden"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>DETECTIVE FILES © 2026</span>
+    <span>EVERY SECRET LEAVES A TRACE.</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
